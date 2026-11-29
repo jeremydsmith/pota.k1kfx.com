@@ -23,19 +23,22 @@
     ['PE', 'Prince Edward Island'], ['NL', 'Newfoundland and Labrador'],
   ];
   const PROV_ROWS = [6, 4];   // boxes per row
-  const PROV = { x: 563, y: 4, w: 46, h: 36, gap: 5 };
+  const PROV = { x: 586, y: 4, w: 46, h: 36, gap: 5 };
 
-  const REWARDS = {
-    5: 'Nice start!', 10: 'Double digits!', 15: "You're on a roll!", 20: 'Amazing!',
-    25: 'Halfway there!', 30: 'Thirty! Wow!', 35: 'Way to go!', 40: 'Forty states!',
-    45: 'So close!', 50: 'Fifty states!',
+  // Cheers, counted separately for states and provinces. A normal activation
+  // reaches about 5-10 states, so most of the state cheers come early.
+  const STATE_CHEERS = {
+    1: 'First one!', 3: 'Nice start!', 5: 'High five!', 7: 'Lucky seven!',
+    10: 'Double digits!', 12: "You're on a roll!", 15: 'Amazing!', 20: 'Twenty states!',
+    25: 'Halfway there!', 30: 'Thirty! Wow!', 40: 'Forty states!', 50: 'Fifty states!',
   };
+  const PROV_CHEERS = { 2: 'Good start!', 5: 'Halfway there!', 8: 'Almost done!', 10: 'Every province!' };
 
   const $ = (id) => document.getElementById(id);
   const svg = $('map');
 
   // ── Saved data ──
-  // { v: 1, current: { id, started, states: { TX: isoTime }, rewards: [5, 10] },
+  // { v: 1, current: { id, started, states: { TX: isoTime, ON: isoTime }, rewards: ['s5', 'p2'] },
   //   past: [ { id, started, ended, states } ] }
   let data = load();
   let byCode = {};
@@ -62,7 +65,11 @@
       states: cleanStates(s.states),
     };
     if (isPast) out.ended = String(s.ended || out.started);
-    else out.rewards = Array.isArray(s.rewards) ? s.rewards.filter(Number.isFinite) : [];
+    // Cheers already shown on this map: 's5' (5 states), 'p2' (2 provinces).
+    // Older saves stored plain numbers, which were state counts.
+    else out.rewards = Array.isArray(s.rewards)
+      ? s.rewards.map((r) => (typeof r === 'number' ? 's' + r : r)).filter((r) => /^[sp]\d+$/.test(r))
+      : [];
     return out;
   }
   function cleanData(d) {
@@ -96,8 +103,13 @@
     return set;
   }
   const has = (code) => Object.prototype.hasOwnProperty.call(data.current.states, code);
-  // The big count and the rewards include Canadian provinces.
-  const count = () => Object.keys(data.current.states).filter((c) => byCode[c]).length;
+  // Today's counts: states (incl. DC) and Canadian provinces are counted apart.
+  const today = () => Object.keys(data.current.states).filter((c) => byCode[c]);
+  const stateCount = () => today().filter((c) => !byCode[c].province).length;
+  const provCount = () => today().filter((c) => byCode[c].province).length;
+  const count = () => today().length;
+  const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
+
   // ── Draw the map ──
   function el(tag, attrs, parent) {
     const e = document.createElementNS(NS, tag);
@@ -177,9 +189,15 @@
     const sw = $('pastToggle');
     sw.toggleAttribute('hidden', !anyPast);   // nothing to show until a map has been finished
     sw.setAttribute('aria-checked', String(showPast));
-    const n = count();
-    $('countNum').textContent = n ? String(n) : '';
-    $('countWord').textContent = n === 0 ? 'Tap a state!' : n === 1 ? 'state!' : 'states!';
+    // Bottom right: the big state count, and under it a smaller province
+    // count once there is one (the state lines move up to make room).
+    const ns = stateCount(), np = provCount();
+    const num = $('countNum'), word = $('countWord'), prov = $('countProv');
+    num.textContent = ns || np ? String(ns) : '';
+    word.textContent = !ns && !np ? 'Tap a state!' : ns === 1 ? 'state!' : 'states!';
+    prov.textContent = np ? plural(np, 'province!', 'provinces!') : '';
+    num.setAttribute('y', np ? 452 : 500);
+    word.setAttribute('y', np ? 494 : 545);
   }
 
   function bump() {
@@ -198,11 +216,15 @@
     render();
     bump();
     if (count() === 1 && navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
-    const n = count();
-    if (REWARDS[n] && !data.current.rewards.includes(n)) {
-      data.current.rewards.push(n);
+    // Each cheer shows once per map, even if a box is removed and re-added.
+    const isProv = byCode[code].province;
+    const n = isProv ? provCount() : stateCount();
+    const cheers = isProv ? PROV_CHEERS : STATE_CHEERS;
+    const key = (isProv ? 'p' : 's') + n;
+    if (cheers[n] && !data.current.rewards.includes(key)) {
+      data.current.rewards.push(key);
       save();
-      reward(`${n} states!`, REWARDS[n]);
+      reward(isProv ? plural(n, 'province!', 'provinces!') : plural(n, 'state!', 'states!'), cheers[n]);
     }
   }
   function remove(code) {
@@ -399,7 +421,7 @@
     const act = e.target.closest('button')?.dataset.act;
     if (!act) return;
     menu.close();
-    if (act === 'fresh') startFresh();
+    if (act === 'over') startOver();
     if (act === 'save') saveFile();
     if (act === 'load') $('fileInput').click();
     if (act === 'full') toggleFull();
@@ -417,13 +439,12 @@
     toast('History cleared.');
   }
 
-  async function startFresh() {
-    const n = count();
-    const text = n
-      ? `Today's ${n} ${n === 1 ? 'state' : 'states'} will be saved to History, and a new map starts.`
-      : 'The map is already empty.';
-    if (!n) { toast(text); return; }
-    if (!(await ask('Start a new map?', text, 'Start fresh', 'Cancel'))) return;
+  async function startOver() {
+    const ns = stateCount(), np = provCount();
+    if (!ns && !np) { toast('The map is already empty.'); return; }
+    const what = [ns && plural(ns, 'state', 'states'), np && plural(np, 'province', 'provinces')].filter(Boolean).join(' and ');
+    const text = `Today's ${what} will be saved to History, and a new map starts.`;
+    if (!(await ask('Start over?', text, 'Start over', 'Cancel'))) return;
     const s = data.current;
     data.past.push({ id: s.id, started: s.started, ended: new Date().toISOString(), states: s.states });
     data.current = newSession();

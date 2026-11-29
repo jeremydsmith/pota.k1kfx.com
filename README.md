@@ -142,9 +142,8 @@ turns green. Built for an 11" tablet or a laptop in landscape.
   MD, DC) also have big boxes off the East Coast.
 - **Canada:** the 10 provinces (BC, AB, SK, MB, ON, QC on top; NB, NS, PE, NL
   centered under them) are smaller boxes in the open space above the Great
-  Lakes, placed so the gap to Minnesota equals the gap to Maine. They work like
-  the state boxes (tap, hold to remove, History grey, Find by name or code) and
-  count toward the big count and the rewards. They use the same
+  Lakes. They work like the state boxes (tap, hold to remove, History grey,
+  Find by name or code) and have their own count and cheers. They use the same
   2-letter codes ADIF logs use for Canada.
 - **Remove:** press and hold a green state (right-click on a laptop), then
   confirm.
@@ -154,12 +153,16 @@ turns green. Built for an 11" tablet or a laptop in landscape.
   Tapping the map while the Find box is open only closes the box.
 - **History** (switch under the count): states reached on any earlier map
   show in light grey (kept light so it reads on e-ink screens). Today's green
-  always wins, and the count is today's states only. The switch is off every
+  always wins, and the counts are today's only. The switch is off every
   time the app opens. It appears once a map has been finished with
-  **Start fresh** (or loaded from a file).
-- **Rewards** pop up at 5, 10, 15 … 50 (states and provinces together), once
-  per map.
-- **Menu:** Start fresh, Save to file, Load file, Full screen, Clear history
+  **Start over** (or loaded from a file).
+- **Counts** (bottom right): the big number is today's states (DC counts as
+  one). Once a province is reached, a smaller "N provinces!" line appears
+  under it.
+- **Cheers** pop up once per map. States: 1, 3, 5, 7, 10, 12, 15, 20, 25, 30,
+  40, 50 (front-loaded, since a normal activation reaches about 5–10 states).
+  Provinces: 2 (good start), 5 (halfway), 8 (almost done), 10 (every province).
+- **Menu:** Start over, Save to file, Load file, Full screen, Clear history
   (erases the earlier maps on this device after a confirm; today's map stays).
 - **Keyboard:** Tab to a state, Enter adds it, Delete asks to remove it.
 
@@ -167,7 +170,7 @@ turns green. Built for an 11" tablet or a laptop in landscape.
 
 Everything is kept in that browser's local storage after every tap, so a
 reload brings the map back. It does not sync between devices, and clearing the
-browser's site data erases it. **Start fresh** moves the current map into the
+browser's site data erases it. **Start over** moves the current map into the
 History, which is what the grey **History** layer draws from.
 **Save to file** downloads a `states-YYYY-MM-DD.json` file with the
 current map and all of History; **Load file** brings one back.
