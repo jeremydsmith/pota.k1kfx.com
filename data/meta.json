@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-03T11:34:51.209Z",
+  "generatedAt": "2026-12-04T17:57:44.238Z",
   "source": "https://api.pota.app/location/parks/{code}",
   "states": [
     "US-NE",
@@ -34,7 +34,7 @@
     "US-IA": 181,
     "US-MO": 560,
     "US-SD": 120,
-    "US-MN": 326,
+    "US-MN": 327,
     "US-OK": 203,
     "US-IL": 219,
     "US-CO": 254,
@@ -54,5 +54,5 @@
     "CA-ON": 72,
     "CA-MB": 143
   },
-  "totalParks": 4219
+  "totalParks": 4220
 }
