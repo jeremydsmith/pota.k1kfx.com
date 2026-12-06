@@ -23,9 +23,7 @@
   <div id="map" aria-label="Map of parks"></div>
 
   <aside id="panel">
-    <details id="filters" class="filters">
-      <summary>Filters and settings</summary>
-
+    <div class="sliders">
       <label class="slider">
         <span>Max distance from home: <b id="distVal"></b> mi</span>
         <input type="range" id="dist" min="25" max="600" step="25" value="200">
@@ -34,6 +32,10 @@
         <span>Max activations: <b id="actVal"></b></span>
         <input type="range" id="act" min="0" max="16" step="1" value="9">
       </label>
+    </div>
+
+    <details id="filters" class="filters">
+      <summary>More filters and settings</summary>
 
       <input type="search" id="search" placeholder="Search name or reference" aria-label="Search by name or reference">
 

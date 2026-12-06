@@ -66,6 +66,9 @@ a { color: var(--accent); }
 .filters { padding: 8px 12px; border-bottom: 1px solid var(--line); overflow-y: auto; max-height: 50%; flex-shrink: 0; }
 .filters > summary { cursor: pointer; font-weight: 600; padding: 4px 0; }
 .filters > * + * { margin-top: 8px; }
+/* The two sliders sit above the filters dropdown and are always visible */
+.sliders { flex-shrink: 0; padding: 8px 12px; border-bottom: 1px solid var(--line); }
+.sliders .slider + .slider { margin-top: 6px; }
 .slider { display: block; }
 .slider span { display: block; font-size: 13px; }
 .slider input { width: 100%; margin: 2px 0 0; accent-color: var(--accent); }
