@@ -598,7 +598,9 @@
       computeDistances();
 
       const when = new Date(meta.generatedAt);
-      $('updated').textContent = 'Data last updated: ' + when.toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' });
+      // Short form ("Updated: 12/5/26") so the header stays on one line on phones;
+      // the full timestamp is in the tooltip.
+      $('updated').textContent = `Updated: ${when.getMonth() + 1}/${when.getDate()}/${String(when.getFullYear()).slice(-2)}`;
       $('updated').title = meta.generatedAt;
       if (config.repo && !/^OWNER\//.test(config.repo)) {
         $('actionsLink').href = `https://github.com/${config.repo}/actions/workflows/update-data.yml`;

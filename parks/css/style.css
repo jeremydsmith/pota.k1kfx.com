@@ -255,6 +255,12 @@ td.num { white-space: nowrap; }
 
 /* Phone and narrow windows: map on top, list underneath, whole page scrolls */
 @media (max-width: 800px) {
+  /* Short header: title and "Updated" date only */
+  .top .back, #actionsLink { display: none !important; }
+  /* Keep slider thumbs out of the phone's edge-swipe (back/forward) zone */
+  .slider { padding: 0 28px; }
+  .slider span { margin: 0 -28px; }
+  .slider input { margin-top: 8px; }
   html, body { height: auto; }
   body { display: block; }
   .layout { display: block; }
