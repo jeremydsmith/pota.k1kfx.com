@@ -220,7 +220,7 @@ Then open http://localhost:8765.
 - Dot colors by activation count: 0-3 red, 4-5 orange, 6-8 amber, 9-12 yellow,
   13+ tan. Dashed distance rings sit at 50, 100, 200, 300, 400, 500 and 600 miles from home.
   Moving the distance slider fits the map to that radius.
-- The "Max activations" slider moves in steps: 0 to 8 one at a time, then 10,
+- The "Max Activations" slider moves in steps: 0 to 8 one at a time, then 10,
   12, 15, 20, 25, 30, 40 and Any. That gives each low value a wide notch on a
   phone and lines up with the colour boundaries (3, 5, 8, 12). Dashed
   circles with "×N" are clusters, colored by their rarest park.

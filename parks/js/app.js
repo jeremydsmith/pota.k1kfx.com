@@ -6,7 +6,7 @@
   const SETTINGS_KEY = 'potaRare.settings.v1';
   const MINE_KEY = 'potaRare.myActivations.v1';
   const RINGS_MI = [50, 100, 200, 300, 400, 500, 600];
-  // "Max activations" slider stops: one notch per value where it matters (the
+  // "Max Activations" slider stops: one notch per value where it matters (the
   // rare end, and the legend's colour boundaries 3, 5, 8, 12), coarse above that.
   const ACT_ANY = 1e9;
   const ACT_STOPS = [0, 1, 2, 3, 4, 5, 6, 7, 8, 10, 12, 15, 20, 25, 30, 40, ACT_ANY];

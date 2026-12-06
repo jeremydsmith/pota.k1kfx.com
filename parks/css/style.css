@@ -70,7 +70,7 @@ a { color: var(--accent); }
 .sliders { flex-shrink: 0; padding: 8px 12px; border-bottom: 1px solid var(--line); }
 .sliders .slider + .slider { margin-top: 6px; }
 .slider { display: block; }
-.slider span { display: block; font-size: 13px; }
+.slider span { display: block; font-size: 13px; text-align: center; }
 .slider input { width: 100%; margin: 2px 0 0; accent-color: var(--accent); }
 input[type="search"], select, input[type="number"] {
   font: inherit;
