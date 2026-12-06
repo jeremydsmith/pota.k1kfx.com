@@ -179,8 +179,12 @@
     // browser caching left on, per https://operations.osmfoundation.org/policies/tiles/
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
       maxZoom: 19,
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors · park data: <a href="https://pota.app">Parks on the Air</a>',
+      // OSM's tile policy needs its credit on the map itself, so only that stays
+      // here, kept tiny. Leaflet and Parks on the Air are credited in the
+      // page footer (#credits).
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OSM</a>',
     }).addTo(map);
+    map.attributionControl.setPrefix(false);
 
     ringLayer = L.layerGroup().addTo(map);
     cluster = L.markerClusterGroup({
